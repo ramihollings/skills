@@ -1,0 +1,20 @@
+<!-- FOOTER / 4 COLUMNS — html-tailwind -->
+<footer class="bg-gray-950 pt-16 pb-6 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2 text-xl font-extrabold text-white mb-4">{{BRAND}}</div>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">{{TAGLINE}}</p>
+        {{SOCIAL_LINKS}}
+      </div>
+      {{FOOTER_COLS}}
+    </div>
+    <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row justify-between gap-4">
+      <p class="text-gray-600 text-sm">{{COPYRIGHT}}</p>
+      <div class="flex gap-6 text-sm">
+        <a href="/privacy" class="text-gray-600 hover:text-white transition-colors">Privacy</a>
+        <a href="/terms" class="text-gray-600 hover:text-white transition-colors">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>

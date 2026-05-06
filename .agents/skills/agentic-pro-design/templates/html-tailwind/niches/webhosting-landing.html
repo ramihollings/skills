@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter',sans-serif]},colors:{primary:{DEFAULT:'#6366F1',hover:'#4F46E5'},accent:'#10B981'}}}}}</script>
+  <style>
+    :root{--primary:#6366F1;--accent:#10B981;--bg:#FFFFFF;--text:#111827}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg)}
+    :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){*{transition-duration:0.01ms!important}}
+    .gradient-text{background:linear-gradient(135deg,#6366F1,#4338CA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  </style>
+</head>
+<body class="antialiased">
+
+<nav class="fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2 text-xl font-extrabold text-primary">
+        <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7l7 7-7 7"/></svg></div>
+        {{BRAND_NAME}}
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#features" class="text-sm font-medium text-gray-500 hover:text-primary transition-colors">Features</a>
+        <a href="#pricing" class="text-sm font-medium text-gray-500 hover:text-primary transition-colors">Pricing</a>
+        <a href="#datacenters" class="text-sm font-medium text-gray-500 hover:text-primary transition-colors">Data Centers</a>
+        <a href="#support" class="text-sm font-medium text-gray-500 hover:text-primary transition-colors">Support</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/login" class="text-sm font-medium text-gray-500 hover:text-primary transition-colors">Login</a>
+        <a href="/signup" class="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-primary hover:bg-primary-hover rounded-lg transition-all">Get started</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="relative overflow-hidden bg-gradient-to-br from-primary via-indigo-700 to-purple-800 pt-28 pb-20 sm:pt-36 sm:pb-24">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true"><div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-white/5 rounded-full blur-3xl"></div></div>
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">{{HERO_HEADLINE}}</h1>
+    <p class="text-lg sm:text-xl text-indigo-100 mb-10 max-w-2xl mx-auto">{{HERO_SUBHEADLINE}}</p>
+    <div class="bg-white rounded-2xl p-2 shadow-2xl max-w-2xl mx-auto">
+      <div class="flex gap-2">
+        <div class="flex-1 flex items-center bg-gray-50 rounded-xl px-4 py-3">
+          <svg class="w-5 h-5 text-gray-400 mr-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" placeholder="Find your perfect domain..." class="flex-1 bg-transparent text-gray-900 placeholder-gray-400 outline-none text-lg" aria-label="Domain search">
+        </div>
+        <button class="px-8 py-3 text-base font-bold text-white bg-accent hover:bg-emerald-600 rounded-xl transition-all shrink-0">Search</button>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-indigo-200">.com $9.99 &middot; .io $12.99 &middot; .ai $24.99 &middot; Free WHOIS privacy</p>
+    <div class="flex flex-wrap justify-center gap-3 mt-8">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-white text-sm font-medium backdrop-blur-sm border border-white/20"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>99.9% Uptime SLA</span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-white text-sm font-medium backdrop-blur-sm border border-white/20"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>Free SSL Certificates</span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-white text-sm font-medium backdrop-blur-sm border border-white/20"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>24/7 Live Support</span>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">{{FEATURES_HEADLINE}}</h2>
+      <p class="text-lg text-gray-500 max-w-2xl mx-auto">{{FEATURES_SUBHEADLINE}}</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">{{FEATURE_CARDS}}</div>
+  </div>
+</section>
+
+<section id="pricing" class="py-24 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">{{PRICING_HEADLINE}}</h2>
+      <p class="text-lg text-gray-500">Plans for every project size</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">{{PRICING_TIERS}}</div>
+  </div>
+</section>
+
+<section id="datacenters" class="py-24 bg-gray-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Global Data Center Network</h2>
+      <p class="text-gray-400">16 locations &middot; 4 continents &middot; Sub-50ms latency worldwide</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">{{DATACENTER_LOCATIONS}}</div>
+  </div>
+</section>
+
+<section class="py-20 bg-gradient-to-br from-accent to-emerald-600">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">{{CTA_HEADLINE}}</h2>
+    <p class="text-emerald-100 text-lg mb-8">{{CTA_SUBTEXT}}</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="/signup" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-accent bg-white rounded-xl transition-all shadow-xl">Start your hosting today</a>
+      <a href="/demo" class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white border-2 border-white/30 rounded-xl transition-all">Talk to sales</a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-gray-950 text-gray-500 pt-16 pb-8 border-t border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+      <div><a href="/" class="text-xl font-extrabold text-white mb-4 flex items-center gap-2">{{BRAND_NAME}}</a><p class="text-sm text-gray-600 leading-relaxed">{{FOOTER_TAGLINE}}</p></div>
+      {{FOOTER_LINK_COLS}}
+    </div>
+    <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row justify-content-between">
+      <p class="text-sm text-gray-700">{{FOOTER_COPYRIGHT}}</p>
+      <div class="flex gap-6 mt-4 sm:mt-0"><a href="/privacy" class="text-sm hover:text-white transition-colors">Privacy</a><a href="/terms" class="text-sm hover:text-white transition-colors">Terms</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

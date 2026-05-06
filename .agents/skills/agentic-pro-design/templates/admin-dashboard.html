@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{DASHBOARD_TITLE}}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { heading: ['Inter', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: { primary: '#6366F1', hover: '#4F46E5', light: '#EEF2FF', secondary: '#F59E0B', accent: '#10B981' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --color-bg: #F9FAFB; --color-surface: #FFFFFF; --color-surface-raised: #FFFFFF;
+      --color-border: #E5E7EB; --color-text: #111827; --color-text-muted: #6B7280;
+      --color-primary: #6366F1; --color-success: #10B981; --color-error: #EF4444; --color-warning: #F59E0B;
+      --sidebar-width: 16rem;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; font-family: 'Inter', sans-serif; }
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="h-full bg-gray-50 text-gray-900">
+
+  <div class="flex h-screen overflow-hidden">
+
+    <!-- ═══════════════════════════════════════════
+         SLOT: sidebar-nav
+         Override with sidebar navigation items
+         ═══════════════════════════════════════════ -->
+    <!-- [SIDEBAR-SLOT-START] -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-64 border-r border-gray-200 bg-white z-20">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 px-6 h-16 border-b border-gray-200 shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-brand-primary flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <span class="text-base font-bold text-gray-900">{{DASHBOARD_BRAND}}</span>
+      </div>
+      <!-- Nav items -->
+      <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto" aria-label="Sidebar">
+        {{SIDEBAR_NAV}}
+        <!-- Example nav items:
+        <a href="/dashboard" class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg bg-brand-light text-brand-primary">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg>
+          Dashboard
+        </a>
+        <a href="/users" class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          Users
+        </a>
+        -->
+      </nav>
+      <!-- User profile -->
+      <div class="p-4 border-t border-gray-200 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-brand-primary text-white flex items-center justify-center text-sm font-bold shrink-0">RU</div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-gray-900 truncate">{{USER_NAME}}</div>
+            <div class="text-xs text-gray-500 truncate">{{USER_ROLE}}</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <!-- [SIDEBAR-SLOT-END] -->
+
+    <!-- Mobile sidebar overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 z-30 bg-gray-900/50 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Main content -->
+    <div class="flex flex-1 flex-col min-w-0 overflow-hidden">
+
+      <!-- ═══════════════════════════════════════════
+           SLOT: topbar
+           Override with top bar content
+           ═══════════════════════════════════════════ -->
+      <!-- [TOPBAR-SLOT-START] -->
+      <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-4 sm:px-6 shrink-0">
+        <!-- Mobile menu btn + search -->
+        <div class="flex items-center gap-3">
+          <button id="mobile-sidebar-btn" class="lg:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100" aria-label="Open sidebar">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="search" placeholder="Search..." class="pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg w-48 sm:w-64 focus:outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary" aria-label="Search">
+          </div>
+        </div>
+        <!-- Topbar right -->
+        <div class="flex items-center gap-2">
+          <!-- Notification bell -->
+          <button class="relative p-2 rounded-lg text-gray-600 hover:bg-gray-100" aria-label="Notifications">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <!-- User avatar -->
+          <div class="w-8 h-8 rounded-full bg-brand-primary text-white flex items-center justify-center text-sm font-bold">RU</div>
+        </div>
+      </header>
+      <!-- [TOPBAR-SLOT-END] -->
+
+
+      <!-- ═══════════════════════════════════════════
+           SLOT: kpi-cards
+           Override with 4-5 KPI metric cards
+           ═══════════════════════════════════════════ -->
+      <!-- [KPI-SLOT-START] -->
+      <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <!-- Page title -->
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold text-gray-900">{{PAGE_TITLE}}</h1>
+          <p class="text-sm text-gray-500 mt-1">{{PAGE_SUBTITLE}}</p>
+        </div>
+        <!-- KPI cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+          {{KPI_CARDS}}
+          <!-- Example KPI card:
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm font-medium text-gray-500">Total Revenue</span>
+              <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full flex items-center gap-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                +12.5%
+              </span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-1">$48,290</div>
+            <div class="text-xs text-gray-400">vs $42,940 last month</div>
+          </div>
+          -->
+        </div>
+      <!-- [KPI-SLOT-END] -->
+
+
+      <!-- ═══════════════════════════════════════════
+           SLOT: main-chart-area
+           Override with primary chart / data viz
+           ═══════════════════════════════════════════ -->
+      <!-- [CHART-SLOT-START] -->
+        <!-- Charts grid -->
+        <div class="grid lg:grid-cols-2 gap-6 mb-8">
+          <!-- Main chart -->
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-base font-semibold text-gray-900">Revenue Over Time</h2>
+              <select class="text-xs border border-gray-200 rounded-lg px-2 py-1.5 text-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-primary/20">
+                <option>Last 30 days</option><option>Last 7 days</option><option>Last 90 days</option>
+              </select>
+            </div>
+            <!-- Placeholder chart — replace with real chart.js or Recharts -->
+            <div class="h-52 flex items-end gap-2">
+              {{CHART_BARS}}
+              <!-- Example bars:
+              <div class="flex-1 bg-brand-primary/10 rounded-t h-8" title="Mon"></div>
+              -->
+            </div>
+            <div class="flex justify-between mt-3 text-xs text-gray-400">
+              {{CHART_LABELS}}
+              <!-- Example labels: <span>Mon</span><span>Tue</span><span>Wed</span>... -->
+            </div>
+          </div>
+
+          <!-- Secondary / pie / breakdown chart -->
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <h2 class="text-base font-semibold text-gray-900 mb-6">{{CHART2_TITLE}}</h2>
+            <div class="h-52 flex items-center justify-center">
+              {{CHART2_CONTENT}}
+              <!-- Example: donut chart placeholder -->
+              <div class="w-40 h-40 rounded-full border-8 border-brand-primary border-t-amber-400 border-r-emerald-400 border-b-emerald-400 border-l-brand-primary/20 rotate-45"></div>
+            </div>
+            <div class="mt-4 space-y-2">
+              {{CHART2_LEGEND}}
+              <!-- Example:
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-brand-primary"></span><span class="text-xs text-gray-600">Direct Sales</span></div>
+              -->
+            </div>
+          </div>
+        </div>
+      <!-- [CHART-SLOT-END] -->
+
+
+      <!-- ═══════════════════════════════════════════
+           SLOT: data-table
+           Override with sortable data table
+           ═══════════════════════════════════════════ -->
+      <!-- [TABLE-SLOT-START] -->
+        <!-- Data table -->
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200">
+            <h2 class="text-base font-semibold text-gray-900">{{TABLE_TITLE}}</h2>
+            <div class="flex items-center gap-3">
+              <!-- Search -->
+              <input type="search" placeholder="Filter..." class="text-sm border border-gray-200 rounded-lg px-3 py-1.5 w-48 focus:outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary" aria-label="Filter table">
+              <!-- Export -->
+              <button class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Export
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead>
+                <tr class="border-b border-gray-100">
+                  {{TABLE_HEADERS}}
+                  <!-- Example:
+                  <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                    <button class="flex items-center gap-1 hover:text-gray-700">Name <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg></button>
+                  </th>
+                  <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                  <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Revenue</th>
+                  <th class="px-5 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
+                  -->
+                </tr>
+              </thead>
+              <tbody>
+                {{TABLE_ROWS}}
+                <!-- Example row:
+                <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                  <td class="px-5 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs font-bold shrink-0">AL</div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-900">Alex Lord</div>
+                        <div class="text-xs text-gray-500">alex@example.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-5 py-4"><span class="inline-flex items-center px-2 py-1 text-xs font-medium text-emerald-700 bg-emerald-50 rounded-full">Active</span></td>
+                  <td class="px-5 py-4 text-sm font-medium text-gray-900">$2,490</td>
+                  <td class="px-5 py-4 text-right"><button class="text-sm text-gray-400 hover:text-brand-primary">Edit</button></td>
+                </tr>
+                -->
+              </tbody>
+            </table>
+          </div>
+          <!-- Pagination -->
+          <div class="flex items-center justify-between px-5 py-4 border-t border-gray-100">
+            <p class="text-sm text-gray-500">{{TABLE_PAGINATION_TEXT}}</p>
+            <div class="flex items-center gap-1">
+              <button class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 disabled:opacity-50" disabled>Previous</button>
+              <button class="px-3 py-1.5 text-sm bg-brand-primary text-white rounded-lg">1</button>
+              <button class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">2</button>
+              <button class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">3</button>
+              <button class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">Next</button>
+            </div>
+          </div>
+        </div>
+      <!-- [TABLE-SLOT-END] -->
+
+
+      <!-- ═══════════════════════════════════════════
+           SLOT: activity-feed
+           ═══════════════════════════════════════════ -->
+      <!-- [ACTIVITY-SLOT-START] -->
+        <div class="mt-8 grid lg:grid-cols-2 gap-6">
+          <!-- Recent activity -->
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <h2 class="text-base font-semibold text-gray-900 mb-4">Recent Activity</h2>
+            <div class="space-y-4">
+              {{ACTIVITY_FEED}}
+              <!-- Example item:
+              <div class="flex gap-3">
+                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-700">New subscription from <span class="font-medium">Sarah Chen</span></p>
+                  <p class="text-xs text-gray-400 mt-0.5">2 minutes ago</p>
+                </div>
+              </div>
+              -->
+            </div>
+          </div>
+
+          <!-- Quick actions / shortcuts -->
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <h2 class="text-base font-semibold text-gray-900 mb-4">Quick Actions</h2>
+            <div class="grid grid-cols-2 gap-3">
+              {{QUICK_ACTIONS}}
+              <!-- Example:
+              <button class="flex items-center gap-3 p-3 text-left rounded-xl border border-gray-200 hover:border-brand-primary/30 hover:bg-brand-light/50 transition-all">
+                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                </div>
+                <div>
+                  <div class="text-sm font-medium text-gray-900">Add User</div>
+                  <div class="text-xs text-gray-500">Invite new member</div>
+                </div>
+              </button>
+              -->
+            </div>
+          </div>
+        </div>
+      <!-- [ACTIVITY-SLOT-END] -->
+
+      </main>
+    </div><!-- /main content -->
+  </div><!-- /flex -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: modal-dialog
+       Reusable modal overlay — hidden by default
+       ═══════════════════════════════════════════ -->
+  <!-- [MODAL-SLOT-START] -->
+  <div id="modal-overlay" class="fixed inset-0 z-40 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" id="modal-backdrop"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg pointer-events-auto" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+          <h3 id="modal-title" class="text-base font-semibold text-gray-900">{{MODAL_TITLE}}</h3>
+          <button id="modal-close-btn" class="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100" aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="px-6 py-5">
+          {{MODAL_BODY}}
+        </div>
+        <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200">
+          {{MODAL_ACTIONS}}
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- [MODAL-SLOT-END] -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: toast-notification
+       Reusable toast — bottom right, stacked
+       ═══════════════════════════════════════════ -->
+  <!-- [TOAST-SLOT-START] -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-60 flex flex-col gap-3 max-w-sm w-full" aria-live="polite" aria-atomic="false">
+    {{TOAST_NOTIFICATIONS}}
+    <!-- Example toast:
+    <div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-gray-200 shadow-lg" role="alert">
+      <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-gray-900">Success!</p>
+        <p class="text-xs text-gray-500 mt-0.5">Your changes have been saved.</p>
+      </div>
+      <button class="p-1 text-gray-400 hover:text-gray-600 shrink-0" aria-label="Dismiss">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    -->
+  </div>
+  <!-- [TOAST-SLOT-END] -->
+
+
+  <!-- Mobile sidebar script -->
+  <script>
+    const mobileBtn = document.getElementById('mobile-sidebar-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    function toggleSidebar(open) {
+      sidebar.classList.toggle('hidden', !open);
+      sidebar.classList.toggle('fixed', open);
+      sidebar.classList.toggle('inset-0', open);
+      sidebar.classList.toggle('z-30', open);
+      overlay.classList.toggle('hidden', !open);
+    }
+    mobileBtn?.addEventListener('click', () => toggleSidebar(true));
+    overlay?.addEventListener('click', () => toggleSidebar(false));
+    // Close on Escape
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSidebar(false); });
+    // Modal
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+    document.getElementById('modal-close-btn')?.addEventListener('click', () => closeModal('modal-overlay'));
+    document.getElementById('modal-backdrop')?.addEventListener('click', () => closeModal('modal-overlay'));
+  </script>
+
+</body>
+</html>

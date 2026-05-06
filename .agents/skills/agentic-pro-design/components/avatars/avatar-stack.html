@@ -1,0 +1,6 @@
+<div class="flex -space-x-2">
+  {{#each avatars}}
+  <div class="w-8 h-8 rounded-full bg-{{color}} text-white flex items-center justify-center text-xs font-bold border-2 border-white ring-0" title="{{name}}">{{initials}}</div>
+  {{/each}}
+  {{#if extra}}<div class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-semibold border-2 border-white">+{{extra}}</div>{{/if}}
+</div>

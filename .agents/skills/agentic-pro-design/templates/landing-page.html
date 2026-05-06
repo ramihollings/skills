@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{PAGE_DESCRIPTION}}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            body:    ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary:   '#6366F1',
+              hover:     '#4F46E5',
+              light:     '#EEF2FF',
+              secondary: '#F59E0B',
+              accent:    '#10B981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --color-primary:        #6366F1;
+      --color-primary-hover:  #4F46E5;
+      --color-secondary:      #F59E0B;
+      --color-accent:         #10B981;
+      --color-bg:             #FFFFFF;
+      --color-surface:        #F9FAFB;
+      --color-surface-raised: #FFFFFF;
+      --color-border:         #E5E7EB;
+      --color-text:           #111827;
+      --color-text-muted:     #6B7280;
+      --color-success:        #10B981;
+      --color-warning:        #F59E0B;
+      --color-error:          #EF4444;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--color-text); background: var(--color-bg); }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--color-surface); }
+    ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+    /* Focus ring */
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    /* Animations */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in-up { animation: fadeInUp 0.4s ease-out forwards; }
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-body antialiased">
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: NavigationBar
+       Override this section with your nav markup
+       ═══════════════════════════════════════════ -->
+  <!-- [NAV-SLOT-START] -->
+  <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2">
+          <span class="text-xl font-bold text-brand-primary">{{BRAND_LOGO_TEXT}}</span>
+        </a>
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#features" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">Features</a>
+          <a href="#pricing" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">Pricing</a>
+          <a href="#testimonials" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">Reviews</a>
+          <a href="#faq" class="text-sm font-medium text-gray-600 hover:text-brand-primary transition-colors">FAQ</a>
+        </div>
+        <!-- CTA -->
+        <div class="flex items-center gap-3">
+          <a href="/login" class="text-sm font-medium text-gray-600 hover:text-brand-primary hidden sm:block">Sign in</a>
+          <a href="/signup" class="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-brand-primary hover:bg-brand-hover rounded-lg transition-colors shadow-sm">
+            Get started free
+          </a>
+        </div>
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100" aria-label="Open menu" aria-expanded="false">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile nav drawer (hidden by default) -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white">
+      <div class="px-4 py-4 space-y-2">
+        <a href="#features" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100">Features</a>
+        <a href="#pricing" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100">Pricing</a>
+        <a href="#testimonials" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100">Reviews</a>
+        <a href="/login" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100">Sign in</a>
+      </div>
+    </div>
+  </nav>
+  <!-- [NAV-SLOT-END] -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: HeroSection
+       Override with hero-headline, hero-subheadline,
+       hero-cta-primary, hero-cta-secondary, hero-visual
+       ═══════════════════════════════════════════ -->
+  <!-- [HERO-SLOT-START] -->
+  <section class="relative overflow-hidden bg-white pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <!-- Background gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-light/40 via-white to-white pointer-events-none" aria-hidden="true"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Text -->
+        <div class="animate-fade-in-up">
+          <span class="inline-block px-3 py-1 text-xs font-semibold tracking-widest text-brand-primary uppercase bg-brand-light rounded-full mb-6">
+            {{HERO_EYEBROW}}
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight mb-6">
+            {{HERO_HEADLINE}}
+          </h1>
+          <p class="text-lg sm:text-xl text-gray-600 leading-relaxed mb-8 max-w-lg">
+            {{HERO_SUBHEADLINE}}
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="/signup" class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-brand-primary hover:bg-brand-hover rounded-xl transition-colors shadow-lg shadow-brand-primary/25">
+              {{HERO_CTA_PRIMARY}}
+            </a>
+            <a href="#demo" class="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-brand-primary bg-white hover:bg-gray-50 border border-brand-primary/20 rounded-xl transition-colors">
+              {{HERO_CTA_SECONDARY}}
+              <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <p class="mt-4 text-sm text-gray-500">{{HERO_SOCIAL_PROOF}}</p>
+        </div>
+        <!-- Visual -->
+        <div class="relative animate-fade-in-up" style="animation-delay: 100ms">
+          <div class="bg-gradient-to-br from-brand-primary/5 to-brand-secondary/5 rounded-2xl p-4 sm:p-8 border border-gray-200 shadow-xl">
+            {{HERO_VISUAL}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- [HERO-SLOT-END] -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: LogoBar / SocialProof
+       ═══════════════════════════════════════════ -->
+  <!-- [LOGO-BAR-SLOT-START] -->
+  <section class="border-y border-gray-200 bg-gray-50 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-sm font-medium text-gray-500 mb-8 tracking-wide uppercase">Trusted by teams at</p>
+      <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-60 grayscale">
+        {{LOGO_BAR}}
+        <!-- Example logos: replace with actual company logos -->
+        <!-- <img src="/logos/company.svg" alt="Company" class="h-8 w-auto"> -->
+      </div>
+    </div>
+  </section>
+  <!-- [LOGO-BAR-SLOT-END] -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: FeatureGrid
+       Override with features-headline + 6 feature cards
+       ═══════════════════════════════════════════ -->
+  <!-- [FEATURES-SLOT-START] -->
+  <section id="features" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">{{FEATURES_HEADLINE}}</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">{{FEATURES_SUBHEADLINE}}</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {{FEATURE_CARDS}}
+        <!-- Example card structure:
+        <div class="group p-6 bg-gray-50 rounded-xl border border-gray-200 hover:border-brand-primary/30 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 flex items-center justify-center bg-brand-light rounded-lg mb-4">
+            <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{{FEATURE_TITLE}}</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">{{FEATURE_DESCRIPTION}}</p>
+        </div>
+        -->
+      </div>
+    </div>
+  </section>
+  <!-- [FEATURES-SLOT-END] -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: StatBar
+       Override with 4 stat blocks
+       ═══════════════════════════════════════════ -->
+  <!-- [STATS-SLOT-START] -->
+  <section class="bg-brand-primary py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        {{STATS}}
+        <!-- Example stat:
+        <div>
+          <div class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-2">{{STAT_NUMBER}}</div>
+          <div class="text-sm font-medium text-indigo-200 uppercase tracking-wide">{{STAT_LABEL}}</div>
+        </div>
+        -->
+      </div>
+    </div>
+  </section>
+  <!-- [STATS-SLOT-END] -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: PricingSection
+       Override with pricing-headline, toggle, 3 tiers
+       ═══════════════════════════════════════════ -->
+  <!-- [PRICING-SLOT-START] -->
+  <section id="pricing" class="py-20 sm:py-28 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">{{PRICING_HEADLINE}}</h2>
+        <p class="text-lg text-gray-600">{{PRICING_SUBHEADLINE}}</p>
+        <!-- Monthly / Annual toggle -->
+        <div class="mt-6 inline-flex items-center gap-3 bg-white rounded-xl p-1 border border-gray-200">
+          <button id="monthly-btn" class="px-4 py-2 text-sm font-medium rounded-lg bg-brand-primary text-white transition-all">Monthly</button>
+          <button id="annual-btn" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition-all">Annual <span class="text-brand-accent text-xs font-semibold">-20%</span></button>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        {{PRICING_TIERS}}
+        <!-- Example tier:
+        <div class="flex flex-col p-6 bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition-shadow">
+          <div class="mb-4">
+            <h3 class="text-lg font-semibold text-gray-900">{{TIER_NAME}}</h3>
+            <p class="text-sm text-gray-500 mt-1">{{TIER_DESCRIPTION}}</p>
+          </div>
+          <div class="mb-6">
+            <span class="text-4xl font-extrabold text-gray-900">{{TIER_PRICE}}</span>
+            <span class="text-gray-500 text-sm">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 flex-1">
+            {{TIER_FEATURES}}
+          </ul>
+          <a href="/signup" class="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-white bg-brand-primary hover:bg-brand-hover rounded-xl transition-colors">
+            {{TIER_CTA}}
+          </a>
+        </div>
+        -->
+      </div>
+    </div>
+  </section>
+  <!-- [PRICING-SLOT-END] -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: TestimonialSection
+       Override with testimonial cards
+       ═══════════════════════════════════════════ -->
+  <!-- [TESTIMONIALS-SLOT-START] -->
+  <section id="testimonials" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">{{TESTIMONIALS_HEADLINE}}</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        {{TESTIMONIAL_CARDS}}
+        <!-- Example testimonial:
+        <div class="p-6 bg-gray-50 rounded-xl border border-gray-200">
+          <div class="flex items-center gap-1 mb-4 text-amber-400">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-gray-700 mb-6 italic">"{{TESTIMONIAL_QUOTE}}"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center text-sm font-bold">{{TESTIMONIAL_INITIALS}}</div>
+            <div>
+              <div class="text-sm font-semibold text-gray-900">{{TESTIMONIAL_NAME}}</div>
+              <div class="text-xs text-gray-500">{{TESTIMONIAL_ROLE}}</div>
+            </div>
+          </div>
+        </div>
+        -->
+      </div>
+    </div>
+  </section>
+  <!-- [TESTIMONIALS-SLOT-END] -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: CTASection
+       Override with cta-headline, cta-subtext, buttons
+       ═══════════════════════════════════════════ -->
+  <!-- [CTA-SLOT-START] -->
+  <section class="py-20 sm:py-24 bg-gradient-to-br from-brand-primary to-indigo-700">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-6">{{CTA_HEADLINE}}</h2>
+      <p class="text-lg text-indigo-100 mb-10 max-w-2xl mx-auto">{{CTA_SUBTEXT}}</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/signup" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-brand-primary bg-white hover:bg-indigo-50 rounded-xl transition-colors shadow-xl">
+          {{CTA_BUTTON_PRIMARY}}
+        </a>
+        <a href="/demo" class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white border-2 border-white/30 hover:border-white/60 hover:bg-white/10 rounded-xl transition-colors">
+          {{CTA_BUTTON_SECONDARY}}
+        </a>
+      </div>
+      <p class="mt-6 text-sm text-indigo-200">{{CTA_DISCLAIMER}}</p>
+    </div>
+  </section>
+  <!-- [CTA-SLOT-END] -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SLOT: FooterSection
+       Override with footer cols + legal
+       ═══════════════════════════════════════════ -->
+  <!-- [FOOTER-SLOT-START] -->
+  <footer class="bg-gray-900 text-gray-400 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <!-- Brand col -->
+        <div class="lg:col-span-1">
+          <a href="/" class="text-xl font-bold text-white mb-4 block">{{FOOTER_BRAND}}</a>
+          <p class="text-sm text-gray-500 leading-relaxed">{{FOOTER_TAGLINE}}</p>
+          <div class="flex gap-4 mt-6">
+            {{FOOTER_SOCIAL}}
+            <!-- Example:
+            <a href="#" class="text-gray-500 hover:text-white transition-colors" aria-label="Twitter">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+            </a>
+            -->
+          </div>
+        </div>
+        <!-- Link cols -->
+        {{FOOTER_LINK_COLS}}
+        <!-- Example col:
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="/features" class="text-sm hover:text-white transition-colors">Features</a></li>
+            <li><a href="/pricing" class="text-sm hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="/changelog" class="text-sm hover:text-white transition-colors">Changelog</a></li>
+          </ul>
+        </div>
+        -->
+      </div>
+      <!-- Legal -->
+      <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-gray-600">{{FOOTER_COPYRIGHT}}</p>
+        <div class="flex gap-6">
+          <a href="/privacy" class="text-sm hover:text-white transition-colors">Privacy Policy</a>
+          <a href="/terms" class="text-sm hover:text-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- [FOOTER-SLOT-END] -->
+
+
+  <!-- Mobile nav toggle script -->
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        menu.classList.toggle('hidden');
+      });
+    }
+    // Pricing toggle
+    const monthlyBtn = document.getElementById('monthly-btn');
+    const annualBtn = document.getElementById('annual-btn');
+    if (monthlyBtn && annualBtn) {
+      monthlyBtn.addEventListener('click', () => {
+        monthlyBtn.classList.add('bg-brand-primary', 'text-white');
+        annualBtn.classList.remove('bg-brand-primary', 'text-white');
+        // Update prices via data attributes
+        document.querySelectorAll('[data-monthly]').forEach(el => el.textContent = el.dataset.monthly);
+      });
+      annualBtn.addEventListener('click', () => {
+        annualBtn.classList.add('bg-brand-primary', 'text-white');
+        monthlyBtn.classList.remove('bg-brand-primary', 'text-white');
+        document.querySelectorAll('[data-annual]').forEach(el => el.textContent = el.dataset.annual);
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+# Anti-Patterns — Rules the Agent MUST Obey
+These rules are enforced before generating ANY UI code. Violations = reject and correct.
+
+---
+
+## Universal Anti-Patterns (All Components)
+
+| Rule | Why | How to Fix |
+|------|-----|-----------|
+| Never use `id` alone for anything | IDs must be unique across the DOM — agents hallucinate duplicates | Use classes + semantic attributes |
+| Never use `!important` | Signals a design smell; makes overrides impossible | Use specificity or CSS variables |
+| Never use inline styles | Breaks the design token system | Use Tailwind classes or CSS custom properties |
+| Never use `<div>` for buttons | Breaks accessibility, touch targets | Use `<button>` or `<a role="button">` |
+| Never omit `alt` on images | WCAG accessibility failure | Always add `alt=""` or descriptive `alt` |
+| Never use `px` for font-size | Prevents user font-size preferences | Use `rem` |
+| Never use `color` alone without `background` | Contrast issues on dark mode | Always pair with explicit background |
+| Never use tables for layout | Deprecated pattern | Use Flexbox or CSS Grid |
+| Never use fixed widths > 100% | Breaks responsive containers | Use `max-width` or percentage |
+| Never use `z-index` without a defined layer system | Z-fight bugs | Use a documented layer scale: 0/10/20/30/40/50 |
+
+---
+
+## Component-Specific Anti-Patterns
+
+### Hero Section
+- ❌ Do NOT use video backgrounds without a poster image fallback
+- ❌ Do NOT place CTA buttons below the fold
+- ❌ Do NOT use more than 2 CTAs — choice paralysis
+- ❌ Do NOT use auto-playing animated backgrounds (causes motion sickness)
+- ❌ Do NOT use low-contrast text on image backgrounds
+
+### Navigation Bar
+- ❌ Do NOT hide navigation behind a hamburger menu on desktop
+- ❌ Do NOT use underlines on nav items as the only indicator
+- ❌ Do NOT use hover colors that fail 3:1 contrast ratio
+- ❌ Do NOT have more than 7 items without a mega-menu or nested nav
+- ❌ Do NOT use dropdowns without keyboard navigation support
+
+### Pricing Section
+- ❌ Do NOT hide "popular" tier pricing behind a toggle
+- ❌ Do NOT show prices that don't include currency symbols
+- ❌ Do NOT use strikethrough pricing without verifiable evidence
+- ❌ Do NOT use red/green price colors alone (colorblind users)
+- ❌ Do NOT create more than 3 tiers — cognitive overload
+- ❌ Do NOT omit the annual/monthly toggle or make it confusing
+
+### Forms
+- ❌ Do NOT use placeholder text as labels (fails WCAG 3.3.2)
+- ❌ Do NOT disable paste in password fields
+- ❌ Do NOT require more fields than necessary (every field = 4% abandonment)
+- ❌ Do NOT show inline validation errors before the user has interacted
+- ❌ Do NOT use red asterisks alone — pair with "(required)" text
+- ❌ Do NOT clear the form on validation error — keep user input
+
+### Cards
+- ❌ Do NOT use border-only cards with no shadow (cheap look)
+- ❌ Do NOT use cards with inconsistent internal padding
+- ❌ Do NOT use card titles without truncation for overflow
+- ❌ Do NOT place CTAs at the bottom of cards without sticky hover states
+- ❌ Do NOT use card grids narrower than 280px per card (breaks on mobile)
+
+### Dashboards (Admin/Data)
+- ❌ Do NOT show more than 5 KPIs above the fold
+- ❌ Do NOT use pie charts for > 5 categories
+- ❌ Do NOT use 3D charts (distort data perception)
+- ❌ Do NOT auto-refresh without pause controls
+- ❌ Do NOT use red/green alone for positive/negative indicators (use icons)
+- ❌ Do NOT show raw numbers without context (compare to last period)
+- ❌ Do NOT use horizontal scrolling for tables without sticky first columns
+
+### Dark Mode
+- ❌ Do NOT use pure black (#000) for backgrounds (causes halation)
+- ❌ Do NOT invert colors blindly — test every component
+- ❌ Do NOT forget the toggle (or auto-detect system preference)
+- ❌ Do NOT use the same gray for disabled text as background text
+- ❌ Do NOT use saturated colors without moderation in dark mode
+
+### Mobile
+- ❌ Do NOT use hover states as the ONLY interaction indicator
+- ❌ Do NOT use tap targets < 44x44px
+- ❌ Do NOT collapse multi-column layouts to single column without reordering content
+- ❌ Do NOT use horizontal scroll without clear scroll indicators
+- ❌ Do NOT use `vh` units for content areas (conflicts with mobile browser chrome)
+- ❌ Do NOT autoplay video or audio
+
+### Accessibility
+- ❌ Do NOT use color alone to convey information
+- ❌ Do NOT remove focus outlines
+- ❌ Do NOT use `aria-live` regions without testing with screen readers
+- ❌ Do NOT assume keyboard users can see hover states
+- ❌ Do NOT use icon-only buttons without `aria-label`
+- ❌ Do NOT use `role="img"` without a text alternative
+- ❌ Do NOT have a single-page timeout without warning (WCAG 2.2.1)
+
+---
+
+## CSS Variable Naming Conventions (Design Token Enforcement)
+All generated code must use these variable names — never hard-code values:
+
+```css
+/* Colors */
+--color-primary: [value];
+--color-secondary: [value];
+--color-accent: [value];
+--color-bg: [value];
+--color-surface: [value];
+--color-text: [value];
+--color-text-muted: [value];
+--color-border: [value];
+--color-success: [value];
+--color-warning: [value];
+--color-error: [value];
+
+/* Spacing */
+--space-1: 0.25rem;   /* 4px */
+--space-2: 0.5rem;    /* 8px */
+--space-3: 0.75rem;   /* 12px */
+--space-4: 1rem;      /* 16px */
+--space-6: 1.5rem;    /* 24px */
+--space-8: 2rem;      /* 32px */
+--space-12: 3rem;     /* 48px */
+--space-16: 4rem;     /* 64px */
+
+/* Typography */
+--font-heading: [value];
+--font-body: [value];
+--text-xs: 0.75rem;
+--text-sm: 0.875rem;
+--text-base: 1rem;
+--text-lg: 1.125rem;
+--text-xl: 1.25rem;
+--text-2xl: 1.5rem;
+--text-3xl: 1.875rem;
+--text-4xl: 2.25rem;
+
+/* Borders */
+--radius-sm: 0.25rem;
+--radius-md: 0.5rem;
+--radius-lg: 1rem;
+--radius-full: 9999px;
+```
+
+---
+
+## Layer System (z-index)
+```css
+--z-base:    0;
+--z-raised:  10;
+--z-dropdown: 20;
+--z-sticky:  30;
+--z-overlay: 40;
+--z-modal:   50;
+--z-toast:   60;
+--z-tooltip: 70;
+```
+Never use `z-index: 999` or arbitrary numbers.

@@ -1,0 +1,36 @@
+<!-- STATS COUNTER (React) — react -->
+import React, { useState, useEffect, useRef } from 'react';
+
+export function StatCounter({ value, label, prefix = '', suffix = '' }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const numericValue = parseFloat(value.replace(/[^0-9.]/g, ''));
+  const hasStarted = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !hasStarted.current) {
+        hasStarted.current = true;
+        const duration = 1800;
+        const startTime = performance.now();
+        const animate = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setCount(Math.round(eased * numericValue));
+          if (progress < 1) requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+      }
+    }, { threshold: 0.5 });
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [numericValue]);
+
+  return (
+    <div ref={ref} className="text-center">
+      <div className="text-5xl font-extrabold text-white mb-2">{prefix}{count}{suffix}</div>
+      <div className="text-sm font-semibold text-white/60 uppercase tracking-widest">{label}</div>
+    </div>
+  );
+}

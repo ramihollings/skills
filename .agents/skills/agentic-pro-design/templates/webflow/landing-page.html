@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+  <style>
+    /* ═══ Webflow Native Integration Styles ═══ */
+    /* Apply these within Webflow's Designer using custom code or CSS panel */
+    :root {
+      --wf-primary: #6366F1;
+      --wf-primary-hover: #4F46E5;
+      --wf-secondary: #F59E0B;
+      --wf-accent: #10B981;
+      --wf-bg: #FFFFFF;
+      --wf-surface: #F9FAFB;
+      --wf-border: #E5E7EB;
+      --wf-text: #111827;
+      --wf-text-muted: #6B7280;
+    }
+
+    /* Webflow uses .w- classes — these custom properties enhance them */
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--wf-text);
+      background: var(--wf-bg);
+    }
+
+    /* Hero section styles */
+    .wf-hero {
+      padding: 6rem 0;
+      background: linear-gradient(135deg, #EEF2FF 0%, #fff 100%);
+    }
+
+    /* Card styles (apply to Webflow Collection item divs) */
+    .wf-card {
+      border: 1px solid var(--wf-border);
+      border-radius: 0.75rem;
+      transition: box-shadow 0.2s;
+      padding: 1.5rem;
+    }
+    .wf-card:hover {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    /* CTA section */
+    .wf-cta {
+      background: linear-gradient(135deg, var(--wf-primary), #4338CA);
+    }
+
+    /* Navbar (apply to Webflow Navbar component) */
+    .wf-nav-link {
+      color: var(--wf-text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .wf-nav-link:hover { color: var(--wf-primary); }
+
+    /* Button overrides */
+    .wf-btn-primary {
+      background: var(--wf-primary);
+      color: #fff;
+      border-radius: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .wf-btn-primary:hover { background: var(--wf-primary-hover); }
+
+    /* Webflow embed block — use this class for custom HTML embeds */
+    .wf-embed-block {
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ WEBFLOW COMPONENT NOTES ═══
+  Use Webflow's native components first, then supplement with custom code below.
+  This file documents how custom code embeds integrate with Webflow's native sections.
+═══════════════════════════════════ -->
+
+<!-- [HERO-SLOT-START] -->
+<!-- Recommended: Use Webflow's native Section + Heading + Paragraph components -->
+<!-- Custom code embed for complex visual: -->
+<!--
+<div class="wf-embed-block">
+  {{HERO_VISUAL}}
+</div>
+-->
+<!-- [HERO-SLOT-END] -->
+
+
+<!-- [FEATURES-SLOT-START] -->
+<!-- Recommended: Use Webflow's CMS Collection Grid -->
+<!-- Apply .wf-card class to Collection item wrappers in Webflow Designer -->
+<!-- Custom feature icons (insert via Embed element): -->
+<!-- <span style="font-size:1.5rem">{{FEATURE_ICON}}</span> -->
+<!-- [FEATURES-SLOT-END] -->
+
+
+<!-- [PRICING-SLOT-START] -->
+<!-- Recommended: Use Webflow's CMS Collection List -->
+<!-- For conditional "Popular" badge: add via Webflow Conditional Visibility -->
+<!-- Custom CSS for pricing cards (add to Page Settings > Custom Code > Head): -->
+<!--
+<style>
+  .wf-pricing-popular { border: 2px solid var(--wf-primary); }
+</style>
+-->
+<!-- [PRICING-SLOT-END] -->
+
+
+<!-- [CTA-SLOT-START] -->
+<!-- Use Webflow's native Section with .wf-cta class -->
+<!-- [CTA-SLOT-END] -->
+
+
+<!-- [FOOTER-SLOT-START] -->
+<!-- Use Webflow's native Footer component -->
+<!-- Custom social icons (insert as Embed elements): -->
+<!--
+<a href="https://twitter.com" class="wf-social-link">
+  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253..."/></svg>
+</a>
+-->
+<!-- [FOOTER-SLOT-END] -->
+
+
+<!-- ═══ CUSTOM CODE EMBED EXAMPLES ═══
+  Paste these into Webflow Embed elements within your page sections.
+═══════════════════════════════════════ -->
+
+<!-- Custom pricing toggle (add to Pricing section Embed): -->
+<!--
+<div id="pricing-toggle" class="d-flex gap-3 justify-content-center mb-8">
+  <button class="wf-btn-primary" id="monthly-btn">Monthly</button>
+  <button class="btn btn-outline-secondary" id="annual-btn">Annual -20%</button>
+</div>
+<script>
+  document.getElementById('annual-btn')?.addEventListener('click', () => {
+    document.querySelectorAll('[data-monthly]').forEach(el => {
+      el.textContent = el.dataset.annual;
+    });
+    document.getElementById('annual-btn').classList.add('wf-btn-primary');
+    document.getElementById('monthly-btn').classList.remove('wf-btn-primary');
+  });
+</script>
+-->
+
+<!-- Custom stats bar (add to section Embed): -->
+<!--
+<div class="d-flex flex-wrap justify-content-center gap-8 py-5 text-center">
+  <div><div class="display-5 fw-bold text-white">{{STAT_1}}</div><div class="text-white-50 small text-uppercase tracking-wide">{{STAT_1_LABEL}}</div></div>
+  <div><div class="display-5 fw-bold text-white">{{STAT_2}}</div><div class="text-white-50 small text-uppercase tracking-wide">{{STAT_2_LABEL}}</div></div>
+  <div><div class="display-5 fw-bold text-white">{{STAT_3}}</div><div class="text-white-50 small text-uppercase tracking-wide">{{STAT_3_LABEL}}</div></div>
+  <div><div class="display-5 fw-bold text-white">{{STAT_4}}</div><div class="text-white-50 small text-uppercase tracking-wide">{{STAT_4_LABEL}}</div></div>
+</div>
+-->
+
+<!-- Accessibility note for Webflow:
+  - Use Webflow's native accessibility checker (Designer > Accessibility tab)
+  - Add aria-labels to all icon-only buttons
+  - Ensure color contrast meets 4.5:1 minimum
+  - Use Webflow's native focus states — don't disable outline
+-->
+
+</body>
+</html>

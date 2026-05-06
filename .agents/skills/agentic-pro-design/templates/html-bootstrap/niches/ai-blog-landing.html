@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bs-primary:#6366F1;--bs-primary-hover:#4F46E5;--bs-accent:#10B981}
+    body{font-family:'Inter',sans-serif}
+    .btn-primary{background-color:var(--bs-primary);border-color:var(--bs-primary)}
+    .btn-primary:hover{background-color:var(--bs-primary-hover);border-color:var(--bs-primary-hover)}
+    .text-primary{color:var(--bs-primary)!important}
+    .bg-primary-subtle{background-color:#EEF2FF}
+    .prose{line-height:1.8;font-size:1rem;color:#374151}
+    .prose h2{font-size:1.75rem;font-weight:700;margin-top:2.5rem;margin-bottom:1rem;color:#111827}
+    .prose h3{font-size:1.25rem;font-weight:600;margin-top:2rem;margin-bottom:0.75rem}
+    .prose p{margin-bottom:1.25rem}
+    .prose pre{background:#1e293b;border-radius:0.75rem;padding:1.5rem;color:#e2e8f0;font-size:0.875rem}
+    .prose code{background:#f1f5f9;border-radius:0.25rem;padding:0.125rem 0.375rem;font-size:0.875em}
+    .prose ul{margin-bottom:1.25rem;padding-left:1.5rem}
+    .prose li{margin-bottom:0.5rem}
+    .prose blockquote{border-left:4px solid var(--bs-primary);padding-left:1rem;margin:1.5rem 0;font-style:italic;color:#6B7280}
+    .section-py{padding-top:5rem;padding-bottom:5rem}
+    footer{background:#111827;color:#9CA3AF}
+    footer a{color:#9CA3AF;text-decoration:none}
+    footer a:hover{color:#fff}
+    :focus-visible{outline:2px solid var(--bs-primary);outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){*{transition-duration:0.01ms!important}}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top border-bottom">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary" href="/">
+      <div class="bg-primary d-flex align-items-center justify-content-center rounded-2" style="width:32px;height:32px">
+        <svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+      </div>
+      {{BRAND_NAME}}
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+        <li class="nav-item"><a class="nav-link" href="#posts">Latest</a></li>
+        <li class="nav-item"><a class="nav-link" href="#topics">Topics</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#newsletter">Newsletter</a></li>
+      </ul>
+      <div class="d-flex gap-2 ms-lg-3">
+        <a href="/subscribe" class="btn btn-primary btn-sm">Subscribe free</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- FEATURED POST HERO -->
+<section class="pt-5 mt-5 border-bottom">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <span class="badge bg-primary-subtle text-primary">{{POST_CATEGORY}}</span>
+          <time class="text-muted small">{{POST_DATE}}</time>
+          <span class="text-muted small">&middot; {{POST_READ_TIME}} min read</span>
+        </div>
+        <h1 class="display-5 fw-bold mb-4">{{POST_TITLE}}</h1>
+        <p class="lead text-muted mb-4">{{POST_EXCERPT}}</p>
+        <div class="d-flex align-items-center gap-3">
+          <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width:48px;height:48px;font-size:1rem">{{POST_AUTHOR_INITIALS}}</div>
+          <div>
+            <div class="fw-semibold">{{POST_AUTHOR_NAME}}</div>
+            <div class="text-muted small">{{POST_AUTHOR_ROLE}}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <img src="{{POST_HERO_IMAGE}}" alt="{{POST_TITLE}}" class="img-fluid rounded-4 shadow-lg object-fit-cover" style="aspect-ratio:16/9;width:100%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE BODY -->
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <article class="prose">{{POST_BODY}}</article>
+
+        <!-- TAGS -->
+        <div class="d-flex flex-wrap gap-2 mt-5 pt-4 border-top">{{POST_TAGS}}</div>
+
+        <!-- SHARE -->
+        <div class="d-flex align-items-center gap-3 mt-4 py-3 border-top border-bottom">
+          <span class="fw-semibold small">Share:</span>
+          {{SHARE_LINKS}}
+        </div>
+
+        <!-- AUTHOR BIO -->
+        <div class="d-flex align-items-start gap-4 mt-5 p-4 bg-light rounded-4">
+          <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold shrink-0" style="width:64px;height:64px;font-size:1.25rem">{{POST_AUTHOR_INITIALS}}</div>
+          <div>
+            <div class="fw-bold mb-1">{{POST_AUTHOR_NAME}}</div>
+            <p class="text-muted small mb-0">{{POST_AUTHOR_BIO}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE POSTS -->
+<section id="posts" class="section-py bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+      <h2 class="h3 fw-bold mb-0">More from the blog</h2>
+      <a href="/blog" class="btn btn-outline-primary btn-sm">View all posts</a>
+    </div>
+    <div class="row g-4">{{MORE_POST_CARDS}}</div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="section-py bg-primary text-white">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center">
+        <h2 class="display-6 fw-bold mb-3">{{NEWSLETTER_HEADLINE}}</h2>
+        <p class="mb-4 opacity-75">{{NEWSLETTER_SUBTEXT}}</p>
+        <div class="input-group input-group-lg">
+          <input type="email" class="form-control" placeholder="your@email.com" aria-label="Email address">
+          <button class="btn btn-light fw-bold" type="button">Subscribe free</button>
+        </div>
+        <p class="small mt-3 opacity-50">{{NEWSLETTER_DISCLAIMER}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4"><a href="/" class="fw-bold text-white h5 d-flex align-items-center gap-2 mb-3 text-decoration-none">{{BRAND_NAME}}</a><p class="small text-secondary mb-3">{{FOOTER_TAGLINE}}</p>{{FOOTER_SOCIAL}}</div>
+      {{FOOTER_LINK_COLS}}
+    </div>
+    <hr class="border-secondary">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 pt-3">
+      <p class="small text-secondary mb-0">{{FOOTER_COPYRIGHT}}</p>
+      <div class="d-flex gap-4 small"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
